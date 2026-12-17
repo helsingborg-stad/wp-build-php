@@ -4,9 +4,14 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
 
@@ -23,6 +28,9 @@ jobs:
   build-assets:
     needs: ['release']
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: read
     steps:
       - name: Get latest release version
         id: get-version
@@ -71,7 +79,7 @@ jobs:
           artifact_mime_type: application/zip
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@2.40.0
         if: ${{ hashFiles('composer.json') != '' }}
         with:
           tools: composer
